@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil</title>
+    <link rel="stylesheet" href="/css/perfil.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <h1>Kyubii</h1>
+        </div>
+        <div class="nav-centro">
+            <a href="/pages/index.html">HOME</a>
+            <a href="/pages/loja.html">LOJA</a>
+            <a href="/pages/biblioteca.html">BIBLIOTECA</a>
+            <a href="/pages/comunidades.html">COMUNIDADES</a>
+            <a href="/pages/sobre.html">SOBRE</a>
+        </div>
+        <div class="nav-dir">
+            <div class="busca">
+                <input type="text" placeholder="Buscar...">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <a href="/pages/carrinho.html" class="ic-carrinho">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="carrinho-badge">0</span>
+            </a>
+            <a href="/pages/auth.html" class="ic-usr">
+                <i class="fa-solid fa-user"></i>
+            </a>
+            <i class="fa-solid fa-bars ic-menu"></i>
+        </div>
+    </nav>
+
+    <!-- PERFIL HEADER -->
+    <div class="perfil-header">
+        <div class="perfil-cover" id="perfil-cover"></div>
+        <button class="btn-editar-banner">🖼️ Editar Banner</button>
+    </div>
+
+    <!-- CARD PERFIL -->
+    <div class="card-perfil">
+        <div class="info-perfil">
+            <img class="avatar" id="avatar" src="https://via.placeholder.com/150" alt="Avatar">
+            <div class="dados-perfil">
+                <h1 id="nomeUsuario">Usuário</h1>
+                <p id="emailUsuario">Email: N/A</p>
+                <p id="bioUsuario">Bio do usuário</p>
+            </div>
+            <div class="botoes-perfil">
+                <button class="btn-editar">✏️ Editar Perfil</button>
+                <button class="btn-logout">🚪 Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABAS -->
+    <div class="abas-container">
+        <div class="abas">
+            <button class="aba-btn aba-ativa" data-aba="atividades">📋 Atividades</button>
+            <button class="aba-btn" data-aba="comunidades">👥 Comunidades</button>
+            <button class="aba-btn" data-aba="amigos">👫 Amigos</button>
+            <button class="aba-btn" data-aba="conexoes">🔗 Conexões</button>
+            <button class="aba-btn" data-aba="jogos">🎮 Jogos</button>
+        </div>
+    </div>
+
+    <!-- CONTEÚDO DAS ABAS -->
+
+    <!-- ABA: ATIVIDADES -->
+    <div id="atividades" class="aba-conteudo aba-ativa-conteudo">
+        <h3>📋 Atividades</h3>
+        <p>Conteúdo de Atividades - Em desenvolvimento</p>
+    </div>
+
+    <!-- ABA: COMUNIDADES -->
+    <div id="comunidades" class="aba-conteudo">
+        <h3>👥 Comunidades</h3>
+        <div id="comunidades-conteudo" class="comunidades-grid">
+            <!-- Populado dinamicamente por JS -->
+        </div>
+        <div id="posts-conteudo" class="posts-lista">
+            <!-- Posts da conta populados por JS -->
+        </div>
+    </div>
+
+    <!-- ABA: AMIGOS -->
+    <div id="amigos" class="aba-conteudo">
+        <h3>👫 Amigos</h3>
+        <p>Conteúdo de Amigos - Em desenvolvimento</p>
+    </div>
+
+    <!-- ABA: CONEXÕES -->
+    <div id="conexoes" class="aba-conteudo">
+        <h3>🔗 Conexões</h3>
+        <div id="conexoes-conteudo" class="conexoes-grid">
+            <!-- Conexões (Steam, Discord, etc) populadas por JS -->
+        </div>
+    </div>
+
+    <!-- ABA: JOGOS -->
+    <div id="jogos" class="aba-conteudo">
+        <h3>🎮 Jogos</h3>
+        <div id="jogos-conteudo" class="jogos-grid">
+            <!-- Biblioteca Steam populada por JS -->
+        </div>
+    </div>
+
+    <!-- ============ MODAIS ============ -->
+
+    <!-- MODAL EDITAR BANNER -->
+    <div class="modal" id="modalBanner">
+        <div class="modal-conteudo">
+            <button class="btn-fechar-modal">✕</button>
+            <h2>Editar Banner</h2>
+
+            <div class="banner-opcoes">
+                <div class="opcao-gradiente">
+                    <h3>Escolher Cor</h3>
+                    <div class="cores-banner">
+                        <input type="radio" name="gradiente" value="linear-gradient(135deg, #1d064d, #4800bd)"
+                            id="grad1">
+                        <label for="grad1" style="background: linear-gradient(135deg, #1d064d, #4800bd);">Roxo</label>
+
+                        <input type="radio" name="gradiente" value="linear-gradient(135deg, #2d0080, #6a00ff)"
+                            id="grad2">
+                        <label for="grad2" style="background: linear-gradient(135deg, #2d0080, #6a00ff);">Roxo+</label>
+
+                        <input type="radio" name="gradiente" value="linear-gradient(135deg, #000000, #ff00ff)"
+                            id="grad3">
+                        <label for="grad3"
+                            style="background: linear-gradient(135deg, #000000, #ff00ff);">Magenta</label>
+
+                        <input type="radio" name="gradiente" value="linear-gradient(135deg, #004080, #0080ff)"
+                            id="grad4">
+                        <label for="grad4" style="background: linear-gradient(135deg, #004080, #0080ff);">Azul</label>
+                    </div>
+                </div>
+
+                <div class="opcao-url">
+                    <h3>ou URL da Imagem</h3>
+                    <input type="text" id="urlBanner" placeholder="https://exemplo.com/imagem.jpg">
+                </div>
+            </div>
+
+            <button class="btn-salvar-banner">Salvar Banner</button>
+        </div>
+    </div>
+
+    <!-- MODAL EDITAR PERFIL -->
+    <div class="modal" id="modalEditar">
+        <div class="modal-conteudo">
+            <button class="btn-fechar-modal">✕</button>
+            <h2>Editar Perfil</h2>
+
+            <div class="form-grupo">
+                <label for="inputNome">Nome:</label>
+                <input type="text" id="inputNome" placeholder="Seu nome">
+            </div>
+
+            <div class="form-grupo">
+                <label for="inputBio">Bio:</label>
+                <textarea id="inputBio" placeholder="Sua bio" rows="3"></textarea>
+            </div>
+
+            <div class="form-grupo">
+                <label for="inputAvatar">Avatar:</label>
+                <input type="file" id="inputAvatar" accept="image/*">
+                <img id="previewAvatar" src="https://via.placeholder.com/120" alt="Preview">
+            </div>
+
+            <button class="btn-salvar-editar">Salvar Alterações</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <a href="/pages/sobre.html">Sobre</a> | <a
+            href="https://www.instagram.com/kyubiigb?igsh=MTV2bXZxdmtsdjAxNw==">Contato</a>
+    </footer>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/steam-sync.js"></script>
+    <script src="/js/discord-sync.js"></script>
+    <script src="/js/perfil.js"></script>
+</body>
+
+</html>

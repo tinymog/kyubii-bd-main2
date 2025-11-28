@@ -1,0 +1,131 @@
+// ================ NAVEGAÇÃO ================
+
+const menuIcon = document.querySelector('.ic-menu');
+const navCentro = document.querySelector('.nav-centro');
+
+if (menuIcon && navCentro) {
+  menuIcon.addEventListener('click', () => {
+    navCentro.classList.toggle('active');
+  });
+}
+
+// Fechar menu ao clicar em link
+document.querySelectorAll('.nav-centro a').forEach(link => {
+    link.addEventListener('click', () => {
+        if (navCentro) {
+            navCentro.classList.remove('active');
+        }
+    });
+});
+
+// User icon is now handled by <a> tag in HTML, but we can keep this if we want to enforce it or if the HTML update didn't fully propagate yet (but it did).
+// However, the HTML now has <a href="/pages/auth.html">, so this JS redirect to perfil.html might be conflicting or intended.
+// The user request said "use index.html navbar as base model CORRECT".
+// index.html links to auth.html.
+// loja.js linked to perfil.html.
+// I will remove the JS redirect to respect the index.html structure (which links to auth.html).
+// If the user is logged in, auth.html might redirect to perfil.html?
+// Looking at auth.html, it's a login/signup page.
+// If I want to be safe, I should probably leave the link as is in HTML (auth.html) and let the user decide.
+// But wait, if I remove this JS, the click will go to auth.html.
+// If I keep this JS, it will go to perfil.html.
+// index.html has href="/pages/auth.html".
+// I will remove the JS redirect to be consistent with index.html.
+
+// ================ BUSCA ================
+
+const buscaInput = document.querySelector('.busca input');
+if (buscaInput) {
+  buscaInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+      console.log('Buscar por:', buscaInput.value);
+    }
+  });
+}
+
+// ================ CARRINHO ================
+
+let carrinhoInstance = null;
+
+// Carregar carrinho do localStorage
+function carregarCarrinho() {
+  const saved = localStorage.getItem('carrinho');
+  return saved ? JSON.parse(saved) : [];
+}
+
+// Salvar carrinho no localStorage
+function salvarCarrinho(items) {
+  localStorage.setItem('carrinho', JSON.stringify(items));
+}
+
+// Adicionar produto ao carrinho
+function adicionarAoCarrinho(id, nome, preco) {
+  let carrinho = carregarCarrinho();
+  
+  const produtoExistente = carrinho.find(item => item.id === id);
+  
+  if (produtoExistente) {
+    produtoExistente.quantidade += 1;
+  } else {
+    carrinho.push({
+      id: id,
+      nome: nome,
+      preco: preco,
+      quantidade: 1
+    });
+  }
+  
+  salvarCarrinho(carrinho);
+  atualizarBadgeCarrinho();
+}
+
+// Atualizar badge do carrinho
+function atualizarBadgeCarrinho() {
+  const carrinho = carregarCarrinho();
+  const total = carrinho.reduce((sum, item) => sum + item.quantidade, 0);
+  
+  let badge = document.querySelector('.carrinho-badge');
+  if (!badge && total > 0) {
+    badge = document.createElement('span');
+    badge.className = 'carrinho-badge';
+    document.querySelector('.nav-dir').appendChild(badge);
+  }
+  
+  if (badge) {
+    badge.textContent = total;
+    badge.style.display = total > 0 ? 'block' : 'none';
+  }
+}
+
+// ================ BOTÃO COMPRAR ================
+
+const botoesComprar = document.querySelectorAll('.btn-comprar');
+botoesComprar.forEach((btn, index) => {
+  btn.addEventListener('click', function() {
+    const card = this.closest('.produto-card');
+    const nomeProduto = card.querySelector('h3').textContent;
+    const precoProduto = card.querySelector('.preco').textContent;
+    
+    // Extrair preço numérico
+    const preco = parseFloat(precoProduto.replace('R$', '').replace(',', '.'));
+    const id = index;
+    
+    // Adicionar ao carrinho
+    adicionarAoCarrinho(id, nomeProduto, preco);
+    
+    // Visual feedback
+    const textOriginal = this.textContent;
+    this.textContent = 'Adicionado!';
+    this.style.background = 'linear-gradient(135deg, #00b869, #00d084)';
+    
+    setTimeout(() => {
+      this.textContent = textOriginal;
+      this.style.background = 'linear-gradient(135deg, #7a3df5, #a64eff)';
+    }, 2000);
+  });
+});
+
+// Atualizar badge quando página carrega
+document.addEventListener('DOMContentLoaded', () => {
+  atualizarBadgeCarrinho();
+});
